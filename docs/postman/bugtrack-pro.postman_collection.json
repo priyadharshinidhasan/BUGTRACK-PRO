@@ -1,0 +1,2145 @@
+{
+ "info": {
+  "name": "BUGTRACK PRO API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+  "description": "Run Auth > Login first. The HttpOnly auth cookie is stored in Postman's cookie jar. Set the variables below from list responses."
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://localhost:5000/api/v1"
+  },
+  {
+   "key": "projectId",
+   "value": ""
+  },
+  {
+   "key": "issueId",
+   "value": ""
+  },
+  {
+   "key": "otherIssueId",
+   "value": ""
+  },
+  {
+   "key": "userId",
+   "value": ""
+  },
+  {
+   "key": "sprintId",
+   "value": ""
+  },
+  {
+   "key": "releaseId",
+   "value": ""
+  },
+  {
+   "key": "commentId",
+   "value": ""
+  },
+  {
+   "key": "notificationId",
+   "value": ""
+  },
+  {
+   "key": "discussionId",
+   "value": ""
+  },
+  {
+   "key": "policyId",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "Auth",
+   "item": [
+    {
+     "name": "Register (first user becomes Admin)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/auth/register",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "auth",
+        "register"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Root Admin\",\n  \"email\": \"root@example.test\",\n  \"password\": \"ChangeMe123\",\n  \"organizationName\": \"Acme\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Login",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/auth/login",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "auth",
+        "login"
+       ],
+       "query": []
+      },
+      "description": "Sets an HttpOnly cookie. Postman keeps it in its cookie jar automatically.",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"admin@bugtrack.demo\",\n  \"password\": \"Demo@12345\",\n  \"remember\": false\n}"
+      }
+     }
+    },
+    {
+     "name": "Me",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/auth/me",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "auth",
+        "me"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Update profile",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/auth/me",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "auth",
+        "me"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Aarav Admin\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Change password",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/auth/change-password",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "auth",
+        "change-password"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"currentPassword\": \"Demo@12345\",\n  \"newPassword\": \"NewPass12345\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Forgot password",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/auth/forgot-password",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "auth",
+        "forgot-password"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"admin@bugtrack.demo\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Reset password",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/auth/reset-password",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "auth",
+        "reset-password"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"token\": \"<token from email or server log>\",\n  \"password\": \"NewPass12345\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Logout",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/auth/logout",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "auth",
+        "logout"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "Users (admin)",
+   "item": [
+    {
+     "name": "List users",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/users?role=developer&isActive=true",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "users"
+       ],
+       "query": [
+        {
+         "key": "role",
+         "value": "developer"
+        },
+        {
+         "key": "isActive",
+         "value": "true"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Create / invite user",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/users",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "users"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"New Dev\",\n  \"email\": \"newdev@example.test\",\n  \"role\": \"developer\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Get user",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/users/{{userId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "users",
+        "{{userId}}"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Update user",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/users/{{userId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "users",
+        "{{userId}}"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"role\": \"qa\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Activate / deactivate",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/users/{{userId}}/status",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "users",
+        "{{userId}}",
+        "status"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"isActive\": false\n}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Projects",
+   "item": [
+    {
+     "name": "List",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/projects?q=atlas&status=Active&sort=-updatedAt&page=1&limit=12",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "projects"
+       ],
+       "query": [
+        {
+         "key": "q",
+         "value": "atlas"
+        },
+        {
+         "key": "status",
+         "value": "Active"
+        },
+        {
+         "key": "sort",
+         "value": "-updatedAt"
+        },
+        {
+         "key": "page",
+         "value": "1"
+        },
+        {
+         "key": "limit",
+         "value": "12"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Create",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/projects",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "projects"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Orion Portal\",\n  \"projectKey\": \"ORN\",\n  \"description\": \"Customer portal\",\n  \"status\": \"Planning\",\n  \"priority\": \"High\",\n  \"startDate\": \"2026-01-05\",\n  \"endDate\": \"2026-06-30\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Get",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/projects/{{projectId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "projects",
+        "{{projectId}}"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Update / archive",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/projects/{{projectId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "projects",
+        "{{projectId}}"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"Archived\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Delete (must be archived, key required)",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/projects/{{projectId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "projects",
+        "{{projectId}}"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"confirmKey\": \"ORN\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Members",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/projects/{{projectId}}/members",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "projects",
+        "{{projectId}}",
+        "members"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Add members",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/projects/{{projectId}}/members",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "projects",
+        "{{projectId}}",
+        "members"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"userIds\": [\n    \"{{userId}}\"\n  ]\n}"
+      }
+     }
+    },
+    {
+     "name": "Remove member",
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/projects/{{projectId}}/members/{{userId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "projects",
+        "{{projectId}}",
+        "members",
+        "{{userId}}"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Project discussions",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/projects/{{projectId}}/discussions",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "projects",
+        "{{projectId}}",
+        "discussions"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "Issues",
+   "item": [
+    {
+     "name": "List (filters)",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/issues?project={{projectId}}&status=Open,In Progress&priority=Critical,High&assignee=me&q=login&sort=priority&page=1&limit=15",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "issues"
+       ],
+       "query": [
+        {
+         "key": "project",
+         "value": "{{projectId}}"
+        },
+        {
+         "key": "status",
+         "value": "Open,In Progress"
+        },
+        {
+         "key": "priority",
+         "value": "Critical,High"
+        },
+        {
+         "key": "assignee",
+         "value": "me"
+        },
+        {
+         "key": "q",
+         "value": "login"
+        },
+        {
+         "key": "sort",
+         "value": "priority"
+        },
+        {
+         "key": "page",
+         "value": "1"
+        },
+        {
+         "key": "limit",
+         "value": "15"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Create",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/issues",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "issues"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"project\": \"{{projectId}}\",\n  \"title\": \"Checkout button does nothing\",\n  \"description\": \"Clicking Pay has no effect\",\n  \"type\": \"Bug\",\n  \"priority\": \"High\",\n  \"reproductionSteps\": \"1. Add item\\n2. Click Pay\",\n  \"expectedResult\": \"Payment form opens\",\n  \"actualResult\": \"Nothing happens\",\n  \"labels\": [\n    \"regression\"\n  ]\n}"
+      }
+     }
+    },
+    {
+     "name": "Get",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/issues/{{issueId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "issues",
+        "{{issueId}}"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Update",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/issues/{{issueId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "issues",
+        "{{issueId}}"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"priority\": \"Critical\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Delete",
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/issues/{{issueId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "issues",
+        "{{issueId}}"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Change status",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/issues/{{issueId}}/status",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "issues",
+        "{{issueId}}",
+        "status"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"In Progress\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Reopen with reason",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/issues/{{issueId}}/status",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "issues",
+        "{{issueId}}",
+        "status"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"Open\",\n  \"reason\": \"Still fails on Safari 17\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Assign",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/issues/{{issueId}}/assign",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "issues",
+        "{{issueId}}",
+        "assign"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"assignee\": \"{{userId}}\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Bulk update",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/issues/bulk-update",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "issues",
+        "bulk-update"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"ids\": [\n    \"{{issueId}}\"\n  ],\n  \"patch\": {\n    \"priority\": \"Low\"\n  }\n}"
+      }
+     }
+    },
+    {
+     "name": "History",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/issues/{{issueId}}/history",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "issues",
+        "{{issueId}}",
+        "history"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Watch",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/issues/{{issueId}}/watch",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "issues",
+        "{{issueId}}",
+        "watch"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Unwatch",
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/issues/{{issueId}}/watch",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "issues",
+        "{{issueId}}",
+        "watch"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Link issue",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/issues/{{issueId}}/links",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "issues",
+        "{{issueId}}",
+        "links"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"issue\": \"{{otherIssueId}}\",\n  \"type\": \"blocks\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Duplicate suggestions",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/issues/duplicates?project={{projectId}}&title=Checkout button broken",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "issues",
+        "duplicates"
+       ],
+       "query": [
+        {
+         "key": "project",
+         "value": "{{projectId}}"
+        },
+        {
+         "key": "title",
+         "value": "Checkout button broken"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Suggest priority",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/issues/suggest-priority",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "issues",
+        "suggest-priority"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"severity\": \"blocker\",\n  \"affectedUsers\": 500,\n  \"securityImpact\": false\n}"
+      }
+     }
+    },
+    {
+     "name": "List comments",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/issues/{{issueId}}/comments",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "issues",
+        "{{issueId}}",
+        "comments"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Add comment",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/issues/{{issueId}}/comments",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "issues",
+        "{{issueId}}",
+        "comments"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"content\": \"Reproduced on staging.\",\n  \"mentions\": []\n}"
+      }
+     }
+    },
+    {
+     "name": "Edit comment",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/comments/{{commentId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "comments",
+        "{{commentId}}"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"content\": \"Updated text\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Delete comment",
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/comments/{{commentId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "comments",
+        "{{commentId}}"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "Dashboard & analytics",
+   "item": [
+    {
+     "name": "Overview",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/dashboard/overview?days=30",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "dashboard",
+        "overview"
+       ],
+       "query": [
+        {
+         "key": "days",
+         "value": "30"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Trends",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/dashboard/trends?days=90",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "dashboard",
+        "trends"
+       ],
+       "query": [
+        {
+         "key": "days",
+         "value": "90"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Workload",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/dashboard/workload",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "dashboard",
+        "workload"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Analytics overview",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/analytics/overview?days=30",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "analytics",
+        "overview"
+       ],
+       "query": [
+        {
+         "key": "days",
+         "value": "30"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Analytics issues",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/analytics/issues?days=90&priority=Critical,High",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "analytics",
+        "issues"
+       ],
+       "query": [
+        {
+         "key": "days",
+         "value": "90"
+        },
+        {
+         "key": "priority",
+         "value": "Critical,High"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Analytics workload",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/analytics/workload",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "analytics",
+        "workload"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Analytics SLA",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/analytics/sla?days=30",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "analytics",
+        "sla"
+       ],
+       "query": [
+        {
+         "key": "days",
+         "value": "30"
+        }
+       ]
+      },
+      "description": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "Sprints",
+   "item": [
+    {
+     "name": "List",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/sprints?project={{projectId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "sprints"
+       ],
+       "query": [
+        {
+         "key": "project",
+         "value": "{{projectId}}"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Create",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/sprints",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "sprints"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Sprint 5\",\n  \"goal\": \"Harden checkout\",\n  \"project\": \"{{projectId}}\",\n  \"startDate\": \"2026-02-01\",\n  \"endDate\": \"2026-02-14\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Get (with burndown)",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/sprints/{{sprintId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "sprints",
+        "{{sprintId}}"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Update",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/sprints/{{sprintId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "sprints",
+        "{{sprintId}}"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"goal\": \"New goal\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Add / remove issues",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/sprints/{{sprintId}}/issues",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "sprints",
+        "{{sprintId}}",
+        "issues"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"add\": [\n    \"{{issueId}}\"\n  ],\n  \"remove\": []\n}"
+      }
+     }
+    },
+    {
+     "name": "Start",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/sprints/{{sprintId}}/start",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "sprints",
+        "{{sprintId}}",
+        "start"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Complete",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/sprints/{{sprintId}}/complete",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "sprints",
+        "{{sprintId}}",
+        "complete"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"incomplete\": \"backlog\"\n}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Releases",
+   "item": [
+    {
+     "name": "List",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/releases?project={{projectId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "releases"
+       ],
+       "query": [
+        {
+         "key": "project",
+         "value": "{{projectId}}"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Create",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/releases",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "releases"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"version\": \"v1.2.0\",\n  \"project\": \"{{projectId}}\",\n  \"releaseDate\": \"2026-03-01\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Get (readiness)",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/releases/{{releaseId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "releases",
+        "{{releaseId}}"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Update",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/releases/{{releaseId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "releases",
+        "{{releaseId}}"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"description\": \"Maintenance release\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Add issues",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/releases/{{releaseId}}/issues",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "releases",
+        "{{releaseId}}",
+        "issues"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"add\": [\n    \"{{issueId}}\"\n  ]\n}"
+      }
+     }
+    },
+    {
+     "name": "Generate notes",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/releases/{{releaseId}}/generate-notes",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "releases",
+        "{{releaseId}}",
+        "generate-notes"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"save\": true\n}"
+      }
+     }
+    },
+    {
+     "name": "Complete",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/releases/{{releaseId}}/complete",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "releases",
+        "{{releaseId}}",
+        "complete"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"force\": false\n}"
+      }
+     }
+    },
+    {
+     "name": "Delete",
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/releases/{{releaseId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "releases",
+        "{{releaseId}}"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "Notifications",
+   "item": [
+    {
+     "name": "List",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/notifications?unread=true",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "notifications"
+       ],
+       "query": [
+        {
+         "key": "unread",
+         "value": "true"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Mark read",
+     "request": {
+      "method": "PATCH",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/notifications/{{notificationId}}/read",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "notifications",
+        "{{notificationId}}",
+        "read"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Mark all read",
+     "request": {
+      "method": "PATCH",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/notifications/read-all",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "notifications",
+        "read-all"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "SLA",
+   "item": [
+    {
+     "name": "Policies",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/sla/policies",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "sla",
+        "policies"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Update policy (admin)",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/sla/policies/{{policyId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "sla",
+        "policies",
+        "{{policyId}}"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"resolutionTarget\": 24,\n  \"resolutionUnit\": \"hours\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Overview",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/sla/overview?days=30",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "sla",
+        "overview"
+       ],
+       "query": [
+        {
+         "key": "days",
+         "value": "30"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Run breach scan (admin)",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/sla/scan",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "sla",
+        "scan"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "Reports",
+   "item": [
+    {
+     "name": "Generate",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/reports?type=project&days=30",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "reports"
+       ],
+       "query": [
+        {
+         "key": "type",
+         "value": "project"
+        },
+        {
+         "key": "days",
+         "value": "30"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Export CSV",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/reports/export?type=sla&days=30",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "reports",
+        "export"
+       ],
+       "query": [
+        {
+         "key": "type",
+         "value": "sla"
+        },
+        {
+         "key": "days",
+         "value": "30"
+        }
+       ]
+      },
+      "description": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "Collaboration",
+   "item": [
+    {
+     "name": "Activity feed",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/activity?project={{projectId}}&limit=25",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "activity"
+       ],
+       "query": [
+        {
+         "key": "project",
+         "value": "{{projectId}}"
+        },
+        {
+         "key": "limit",
+         "value": "25"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "List discussions",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/discussions",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "discussions"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Create discussion",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/discussions",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "discussions"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"project\": \"{{projectId}}\",\n  \"title\": \"Retry strategy\",\n  \"body\": \"Should we use exponential backoff?\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Reply",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/discussions/{{discussionId}}/replies",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "discussions",
+        "{{discussionId}}",
+        "replies"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"body\": \"Yes.\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Global search",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/search?q=checkout",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "search"
+       ],
+       "query": [
+        {
+         "key": "q",
+         "value": "checkout"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Saved filters",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/saved-filters",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "saved-filters"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Save filter",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/saved-filters",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "saved-filters"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"My criticals\",\n  \"filters\": {\n    \"priority\": \"Critical\",\n    \"assignee\": \"me\"\n  }\n}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Settings",
+   "item": [
+    {
+     "name": "Get settings",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/settings",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "settings"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Update organisation (admin)",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/settings/organization",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "settings",
+        "organization"
+       ],
+       "query": []
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Northwind Software\",\n  \"settings\": {\n    \"publicRegistration\": false\n  }\n}"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

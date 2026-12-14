@@ -1,0 +1,17 @@
+const router = require('express').Router();
+const c = require('../controllers/discussionController');
+const validate = require('../middleware/validateRequest');
+const { idParam, objectId, z } = require('../validators/common');
+const { protect } = require('../middleware/authMiddleware');
+const { requirePermission } = require('../middleware/roleMiddleware');
+const rp = z.object({ id: objectId, replyId: objectId });
+router.use(protect);
+router.get('/', c.list);
+router.post('/', requirePermission('discussion:create'), validate({ body: c.schemas.create }), c.create);
+router.get('/:id', validate({ params: idParam }), c.get);
+router.patch('/:id', validate({ params: idParam, body: c.schemas.update }), c.update);
+router.delete('/:id', validate({ params: idParam }), c.remove);
+router.post('/:id/replies', requirePermission('discussion:create'), validate({ params: idParam, body: c.schemas.reply }), c.reply);
+router.patch('/:id/replies/:replyId', validate({ params: rp, body: c.schemas.replyUpdate }), c.updateReply);
+router.delete('/:id/replies/:replyId', validate({ params: rp }), c.removeReply);
+module.exports = router;

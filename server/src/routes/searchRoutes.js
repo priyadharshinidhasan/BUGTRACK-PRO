@@ -1,0 +1,11 @@
+const router = require('express').Router();
+const c = require('../controllers/searchController');
+const validate = require('../middleware/validateRequest');
+const { idParam } = require('../validators/common');
+const { protect } = require('../middleware/authMiddleware');
+router.use(protect);
+router.get('/search', c.search);
+router.get('/saved-filters', c.listSaved);
+router.post('/saved-filters', validate({ body: c.schemas.saved }), c.createSaved);
+router.delete('/saved-filters/:id', validate({ params: idParam }), c.removeSaved);
+module.exports = router;

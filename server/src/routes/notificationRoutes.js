@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const c = require('../controllers/notificationController');
+const validate = require('../middleware/validateRequest');
+const { idParam } = require('../validators/common');
+const { protect } = require('../middleware/authMiddleware');
+router.use(protect);
+router.get('/', c.list);
+router.patch('/read-all', c.markAllRead);
+router.patch('/:id/read', validate({ params: idParam }), c.markRead);
+module.exports = router;

@@ -1,0 +1,20 @@
+const router = require('express').Router();
+const c = require('../controllers/projectController');
+const dc = require('../controllers/discussionController');
+const v = require('../validators/projectValidators');
+const validate = require('../middleware/validateRequest');
+const { idParam, objectId, z } = require('../validators/common');
+const { protect } = require('../middleware/authMiddleware');
+const { requirePermission } = require('../middleware/roleMiddleware');
+
+router.use(protect);
+router.get('/', validate({ query: v.list }), c.list);
+router.post('/', requirePermission('project:create'), validate({ body: v.create }), c.create);
+router.get('/:id', validate({ params: idParam }), c.get);
+router.patch('/:id', requirePermission('project:manage'), validate({ params: idParam, body: v.update }), c.update);
+router.delete('/:id', requirePermission('project:delete'), validate({ params: idParam, body: z.object({ confirmKey: z.string().max(10) }) }), c.remove);
+router.get('/:id/members', validate({ params: idParam }), c.members);
+router.post('/:id/members', requirePermission('project:manage'), validate({ params: idParam, body: v.addMembers }), c.addMembers);
+router.delete('/:id/members/:userId', requirePermission('project:manage'), validate({ params: z.object({ id: objectId, userId: objectId }) }), c.removeMember);
+router.get('/:id/discussions', validate({ params: idParam }), (req, res, next) => { req.query.project = req.params.id; dc.list(req, res, next); });
+module.exports = router;

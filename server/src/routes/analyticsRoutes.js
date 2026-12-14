@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const c = require('../controllers/analyticsController');
+const { protect } = require('../middleware/authMiddleware');
+const { requirePermission } = require('../middleware/roleMiddleware');
+router.use(protect, requirePermission('analytics:view'));
+router.get('/overview', c.overview);
+router.get('/issues', c.issues);
+router.get('/workload', c.workload);
+router.get('/sla', c.sla);
+module.exports = router;

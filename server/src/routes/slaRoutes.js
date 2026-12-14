@@ -1,0 +1,12 @@
+const router = require('express').Router();
+const c = require('../controllers/slaController');
+const validate = require('../middleware/validateRequest');
+const { idParam } = require('../validators/common');
+const { protect } = require('../middleware/authMiddleware');
+const { requirePermission } = require('../middleware/roleMiddleware');
+router.use(protect);
+router.get('/policies', c.policies);
+router.put('/policies/:id', requirePermission('sla:manage'), validate({ params: idParam, body: c.schemas.update }), c.updatePolicy);
+router.get('/overview', c.overview);
+router.post('/scan', requirePermission('sla:manage'), c.scan);
+module.exports = router;

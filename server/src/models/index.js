@@ -1,0 +1,15 @@
+module.exports = {
+  User: require('./User'),
+  Organization: require('./Organization'),
+  Project: require('./Project'),
+  Issue: require('./Issue'),
+  Comment: require('./Comment'),
+  Notification: require('./Notification'),
+  ActivityLog: require('./ActivityLog'),
+  Sprint: require('./Sprint'),
+  Release: require('./Release'),
+  SLAPolicy: require('./SLAPolicy'),
+  Discussion: require('./Discussion'),
+  SavedFilter: require('./SavedFilter'),
+  Counter: require('./Counter'),
+};
